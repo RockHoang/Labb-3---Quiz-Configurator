@@ -9,19 +9,19 @@
     <Grid>
         <Menu>
             <MenuItem Header="_Files">
-                <MenuItem Header="_New Question pack" />
+                <MenuItem Header="_New Question pack" Command="{Binding CreateNewPackCommand}" />
                 <MenuItem Header="E_xit" InputGestureText="Alt+4"/>
             </MenuItem>
 
             <MenuItem Header="_Edit">
-                <MenuItem Header="Copy" />
-                <MenuItem Header="Paste" />
+                <MenuItem Header="Copy" InputGestureText="Alt+3"/>
+                <MenuItem Header="Paste" InputGestureText="Alt+2"/>
             </MenuItem>
 
             <MenuItem Header="View">
-                <MenuItem Header="Play" Command="{Binding SwitchToPlayerViewCommand}"/>
-                <MenuItem Header="Edit" Command="{Binding SwitchToConfigViewCommand}"/>
-                <MenuItem Header="FullScreen" Command="{Binding EnableFullScreenCommand}"/>
+                <MenuItem Header="Play" Command="{Binding SwitchToPlayerViewCommand}" InputGestureText="Alt+P"/>
+                <MenuItem Header="Edit" Command="{Binding SwitchToConfigViewCommand}" InputGestureText="Alt+E"/>
+                <MenuItem Header="FullScreen" Command="{Binding EnableFullScreenCommand}" InputGestureText="Alt+F"/>
             </MenuItem>
 
         </Menu>
