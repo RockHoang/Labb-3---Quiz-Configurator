@@ -28,7 +28,10 @@
 
 
         <DockPanel HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Row="0">
-            <ListBox x:Name="QList" 
+            <StackPanel>
+                <Label Content ="{Binding ActivePack.Name}"/>
+            
+                <ListBox x:Name="QList" 
                      ItemsSource="{Binding ActivePack.Questions}" 
                      SelectedItem="{Binding SelectedQuestion}">
                 <ListBox.ItemTemplate>
@@ -37,6 +40,7 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+            </StackPanel>
         </DockPanel>
 
         <DockPanel HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Grid.Row="0">

@@ -49,6 +49,7 @@ namespace Labb_3___Quiz_Configurator.ViewModels
             SwitchToPlayerViewCommand = new RelayCommand(SwitchToPlayerView);
             SwitchToConfigViewCommand = new RelayCommand(SwitchToConfigView);
             EnableFullScreenCommand = new RelayCommand(EnableFullscreen);
+            
         }
         public bool IsPlayViewVisible { get; set; } = false;
         public bool IsConfigViewVisible { get; set; } = true;
