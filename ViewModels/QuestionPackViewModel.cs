@@ -1,4 +1,5 @@
-﻿using Labb_3___Quiz_Configurator.Models;
+﻿using Labb_3___Quiz_Configurator.Commands;
+using Labb_3___Quiz_Configurator.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -11,11 +12,23 @@ namespace Labb_3___Quiz_Configurator.ViewModels
     internal class QuestionPackViewModel : ViewModelBase
     {
         private readonly QuestionPack _model;
+        private Question? activeQuestion;
+        private bool editAllowed = true;
+        public QuestionPack Model => _model;
+
         public QuestionPackViewModel(QuestionPack model)
         {
             _model = model;
             Questions = new ObservableCollection<Question>(_model.Questions);
+
+            AddQuestionCommand = new RelayCommand(_ => AddQuestion(), AddPermission);
+            RemoveQuestionCommand = new RelayCommand(RemoveQuestion, DeletePermission);
+
         }
+
+        public RelayCommand AddQuestionCommand { get;}
+        public RelayCommand RemoveQuestionCommand { get; }
+
         public string Name
         {
             get { return _model.Name;}
@@ -43,6 +56,8 @@ namespace Labb_3___Quiz_Configurator.ViewModels
         
         }
 
+        public Diffculty[] difficultyLevels => (Diffculty[])Enum.GetValues(typeof(Diffculty));
+
         //public event PropertyChangedEventHandler? PropertyChanged;
 
         public int TimeLimitInSeconds
@@ -61,5 +76,65 @@ namespace Labb_3___Quiz_Configurator.ViewModels
 
         public ObservableCollection<Question> Questions { get; }
 
+        public Question? ActiveQuestion
+        {
+            get => activeQuestion;
+            set {
+                if (SetProperty(ref activeQuestion, value)) { 
+                    RemoveQuestionCommand.RaiseCanExecuteChanged();
+                }
+            }
+        
+        }
+
+        public bool EditAllowed
+        {
+            get => editAllowed;
+            set {
+                if (SetProperty(ref editAllowed, value))
+                { 
+                    AddQuestionCommand?.RaiseCanExecuteChanged();
+                    RemoveQuestionCommand?.RaiseCanExecuteChanged();
+                }
+            }
+
+        }
+
+        
+
+        public void AddQuestion() {
+
+            var myQuestion = new Question("my Question", "Correct", "1: Wrong", "2: Wrong", "3: Wrong");
+            AddToQuestionPack(myQuestion);
+        }
+
+        public void RemoveQuestion(object? obj) {
+            if (activeQuestion != null) { 
+                _model.Questions.Remove(activeQuestion);
+                Questions.Remove(activeQuestion);
+            
+            }
+        }
+
+        public void AddToQuestionPack(Question myQuiz) {
+            Questions.Add(myQuiz);
+            _model.Questions.Add(myQuiz);
+        }
+
+        private bool AddPermission(object? obj) {
+            return editAllowed;
+        }
+
+        private bool DeletePermission(object? obj) {
+            
+            return activeQuestion != null && editAllowed;
+            
+        }
+
+
     }
-}
+
+
+
+ }
+

@@ -1,5 +1,6 @@
 ﻿using Labb_3___Quiz_Configurator.Commands;
 using Labb_3___Quiz_Configurator.Models;
+using Labb_3___Quiz_Configurator.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,36 +10,56 @@ namespace Labb_3___Quiz_Configurator.ViewModels
     class ConfigurationViewModel : ViewModelBase
     {
         private readonly MainWindowViewModel? _mainWindowViewModel;
-
-        public RelayCommand ChangePackNameCommand { get; }
-        public RelayCommand DisplayContentCommand { get; }
         public QuestionPackViewModel? ActivePack { get => _mainWindowViewModel?.ActivePack; }
 
-        private Question _selectedQuestion;
+        public event EventHandler? MakeNewPack;
+        public event EventHandler? PackOptions;
+        public event EventHandler? ImportPack;
 
-        public Question SelectedQuestion
-        {
-            get => _selectedQuestion;
-            set
-            {
-                _selectedQuestion = value;
-            }
-        }
+        public RelayCommand? NewPackDialogCommand { get; }
+        public RelayCommand? OptionPackDialogCommand { get; }
+        public RelayCommand? DeletePackDialogCommand { get; }
+        public RelayCommand? ImportDialogCommand { get; }
 
-        public void RaiseActivePackChanged() => RaisePropertyChange(nameof(ActivePack));
+
+        public void RaiseActivePackChange() => RaisePropertyChange(nameof(ActivePack));
 
         public ConfigurationViewModel(MainWindowViewModel? mainWindowViewModel)
         {
             _mainWindowViewModel = mainWindowViewModel;
 
-            ChangePackNameCommand = new RelayCommand(ChangePackName);
-            DisplayContentCommand = new RelayCommand(DisplayContent);
+
         }
+
+        private void RaiseMakeNewPack() {
+            MakeNewPack?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void RaisePackOptions()
+        {
+            PackOptions?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void RaiseImportPack()
+        {
+            ImportPack?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void CreatePack() 
+        {
+            var Pack = new QuestionPack("<PackName>", Diffculty.Medium, 60);
+            var PackViewModel = new QuestionPackViewModel(Pack);
+            _mainWindowViewModel?.Packs.Add(PackViewModel);
+            _mainWindowViewModel?.ActivePack = PackViewModel;
+        }
+
 
         private void ChangePackName(object? obj)
         {
             ActivePack.Name = "New Name";
             //throw new NotImplementedException();
+            var triviaData = new OpenTriviaData();
+
         }
 
         private void DisplayContent(object? obj)
